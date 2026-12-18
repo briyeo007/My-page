@@ -1,192 +1,90 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import Drawer from '@mui/material/Drawer';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
+import IconButton from '@mui/material/IconButton';
+import Toolbar from '@mui/material/Toolbar';
+import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
 
-/**
- * Navigation 컴포넌트
- * 포트폴리오 사이트의 메인 네비게이션
- *
- * 기능:
- * - Home, About Me, Projects 3개 탭
- * - 반응형 햄버거 메뉴 (모바일)
- * - 현재 페이지 하이라이트
- */
+const navItems = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Contact', to: '/#contact' }
+];
+
+/** 상단 고정 내비게이션. md 미만에서는 메뉴 버튼 + Drawer */
 function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const close = () => setOpen(false);
 
-  const navItems = [
-    { label: 'Home', path: '/' },
-    { label: 'About Me', path: '/about' },
-    { label: 'Projects', path: '/projects' }
-  ];
-
-  const isActive = (path) => {
-    return location.pathname === path;
-  };
-
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
-
-  const drawer = (
-    <Box sx={{ width: 250, pt: 2 }}>
-      <Typography
-        variant="h6"
-        sx={{
-          color: 'secondary.main',
-          fontWeight: 700,
-          px: 2,
-          mb: 2
-        }}
-      >
-        Portfolio
-      </Typography>
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item.label} disablePadding>
-            <ListItemButton
-              component={Link}
-              to={item.path}
-              onClick={handleDrawerToggle}
-              sx={{
-                bgcolor: isActive(item.path) ? 'action.selected' : 'transparent',
-                '&:hover': {
-                  bgcolor: 'action.hover'
-                }
-              }}
-            >
-              <ListItemText
-                primary={item.label}
-                sx={{
-                  '& .MuiListItemText-primary': {
-                    color: isActive(item.path) ? 'secondary.main' : 'text.secondary',
-                    fontWeight: isActive(item.path) ? 600 : 400,
-                    textAlign: 'center'
-                  }
-                }}
-              />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+  const renderLinks = (sx, onClick) =>
+    navItems.map(({ label, to }) => {
+      const active = pathname === to;
+      return (
+        <Box
+          key={label}
+          component={Link}
+          to={to}
+          onClick={onClick}
+          aria-current={active ? 'page' : undefined}
+          sx={{
+            color: active ? 'secondary.main' : 'text.primary',
+            fontWeight: 500,
+            textDecoration: 'none',
+            transition: 'color 0.2s ease',
+            '&:hover': { color: 'secondary.main' },
+            ...sx
+          }}
+        >
+          {label}
+        </Box>
+      );
+    });
 
   return (
     <>
       <AppBar
-        position="fixed"
-        sx={{
-          bgcolor: 'rgba(26, 22, 19, 0.9)',
-          backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid',
-          borderColor: 'divider',
-          boxShadow: 'none'
-        }}
+        position="sticky"
+        sx={{ bgcolor: 'rgba(26, 22, 19, 0.9)', backdropFilter: 'blur(10px)', borderBottom: '1px solid', borderColor: 'divider', boxShadow: 'none' }}
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ height: 64 }}>
-            {/* Logo */}
-            <Typography
-              variant="h6"
+          <Toolbar disableGutters sx={{ minHeight: '63px !important', justifyContent: 'space-between' }}>
+            <Box
               component={Link}
               to="/"
-              sx={{
-                flexGrow: { xs: 1, md: 0 },
-                color: 'secondary.main',
-                fontWeight: 700,
-                textDecoration: 'none',
-                mr: { md: 4 },
-                '&:hover': {
-                  color: 'secondary.light'
-                }
-              }}
+              sx={{ color: 'secondary.main', fontWeight: 700, fontSize: '1.1rem', letterSpacing: '-0.01em', textDecoration: 'none', py: 1, '&:hover': { color: 'secondary.light' } }}
             >
-              Portfolio
-            </Typography>
-
-            {/* Desktop Navigation */}
-            <Box
-              sx={{
-                display: { xs: 'none', md: 'flex' },
-                flexGrow: 1,
-                gap: 0.5
-              }}
-            >
-              {navItems.map((item) => (
-                <Box
-                  key={item.label}
-                  component={Link}
-                  to={item.path}
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    color: isActive(item.path) ? 'secondary.main' : 'text.secondary',
-                    fontSize: '0.875rem',
-                    fontWeight: 500,
-                    textDecoration: 'none',
-                    borderBottom: isActive(item.path) ? '2px solid' : '2px solid transparent',
-                    borderColor: isActive(item.path) ? 'secondary.main' : 'transparent',
-                    transition: 'color 0.2s ease',
-                    '&:hover': {
-                      color: 'secondary.main'
-                    }
-                  }}
-                >
-                  {item.label}
-                </Box>
-              ))}
+              Brian Ungjun Yeo
             </Box>
-
-            {/* Mobile Menu Button */}
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="end"
-              onClick={handleDrawerToggle}
-              sx={{ display: { md: 'none' } }}
-            >
+            <Box component="nav" aria-label="주 메뉴" sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, mr: -2 }}>
+              {renderLinks({ px: 2, py: 1.25, fontSize: '0.95rem' })}
+            </Box>
+            <IconButton color="inherit" edge="end" aria-label="메뉴 열기" aria-expanded={open} onClick={() => setOpen(true)} sx={{ display: { md: 'none' } }}>
               <MenuIcon />
             </IconButton>
           </Toolbar>
         </Container>
       </AppBar>
 
-      {/* Mobile Drawer */}
       <Drawer
-        variant="temporary"
         anchor="right"
-        open={mobileOpen}
-        onClose={handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true
-        }}
-        sx={{
-          display: { xs: 'block', md: 'none' },
-          '& .MuiDrawer-paper': {
-            bgcolor: 'background.paper',
-            borderLeft: '1px solid',
-            borderColor: 'divider'
-          }
-        }}
+        open={open}
+        onClose={close}
+        sx={{ display: { md: 'none' } }}
+        slotProps={{ paper: { 'aria-label': '메뉴', sx: { width: 'min(80vw, 320px)', bgcolor: 'background.paper', backgroundImage: 'none', px: 3, py: 1 } } }}
       >
-        {drawer}
+        <IconButton aria-label="메뉴 닫기" onClick={close} sx={{ alignSelf: 'flex-end', mr: -1 }}>
+          <CloseIcon />
+        </IconButton>
+        <Box component="nav" aria-label="모바일 메뉴" sx={{ display: 'flex', flexDirection: 'column' }}>
+          {renderLinks({ py: 2, fontSize: '1.35rem', borderBottom: '1px solid', borderColor: 'divider' }, close)}
+        </Box>
       </Drawer>
-
-      {/* Spacer for fixed header */}
-      <Toolbar sx={{ height: 64 }} />
     </>
   );
 }

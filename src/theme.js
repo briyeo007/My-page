@@ -37,7 +37,7 @@ const theme = createTheme({
     }
   },
   typography: {
-    fontFamily: '"Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    fontFamily: '"Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
     h1: {
       fontWeight: 700
     },
@@ -62,10 +62,24 @@ const theme = createTheme({
   },
   components: {
     MuiButton: {
+      defaultProps: {
+        disableElevation: true
+      },
       styleOverrides: {
         root: {
           textTransform: 'none',
-          fontWeight: 600
+          fontWeight: 600,
+          borderRadius: 999,
+          minHeight: 40,
+          paddingInline: 20
+        },
+        sizeLarge: {
+          minHeight: 52,
+          paddingInline: 28,
+          fontSize: '1rem'
+        },
+        containedSecondary: {
+          color: '#1A1613'
         }
       }
     },

@@ -25,3 +25,6 @@ yarn-error.log*
 
 # Vite
 *.local
+
+# Prerender 임시 빌드
+.ssr/
