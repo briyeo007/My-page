@@ -1,208 +1,64 @@
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import Stack from '@mui/material/Stack';
 import { Link } from 'react-router-dom';
 import FloatingLines from '../ui/FloatingLines';
 
-/**
- * HeroSection 컴포넌트
- * 포트폴리오 메인 비주얼 섹션
- * FloatingLines WebGL 배경 효과 적용
- */
+/** 메인 비주얼 — 골드 라인 배경 위에 이름과 소개 */
 function HeroSection() {
   return (
     <Box
       component="section"
+      aria-labelledby="hero-title"
       sx={{
         position: 'relative',
-        minHeight: '100vh',
+        minHeight: { xs: 'calc(88svh - 64px)', md: 'calc(100svh - 64px)' },
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'center',
-        bgcolor: '#1A1613',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        bgcolor: 'background.default'
       }}
     >
-      {/* FloatingLines 배경 */}
-      <FloatingLines
-        enabledWaves={['top', 'middle', 'bottom']}
-        lineCount={[10, 15, 20]}
-        lineDistance={[8, 6, 4]}
-        bendRadius={5.0}
-        bendStrength={-0.5}
-        interactive={true}
-        parallax={true}
-        linesGradient={['#D4A537', '#C9963A', '#A67C3D', '#8B6914']}
-      />
-
-      {/* 콘텐츠 */}
-      <Container
-        maxWidth="md"
-        sx={{
-          px: { xs: 2, md: 3 },
-          position: 'relative',
-          zIndex: 1
-        }}
-      >
-        <Box
-          sx={{
-            textAlign: 'center',
-            p: { xs: 4, md: 6 }
-          }}
-        >
-          {/* 인사말 */}
-          <Typography
-            variant="overline"
-            sx={{
-              color: 'secondary.main',
-              letterSpacing: 4,
-              fontSize: { xs: '0.75rem', md: '0.875rem' },
-              mb: 2,
-              display: 'block',
-              fontWeight: 600
-            }}
-          >
-            Web Publisher Brian
-          </Typography>
-
-          {/* 이름 */}
-          <Typography
-            variant="h1"
-            component="h1"
-            sx={{
-              color: '#3D3530',
-              fontWeight: 700,
-              mb: 2,
-              fontSize: { xs: '2.5rem', md: '4rem' },
-              lineHeight: 1.2
-            }}
-          >
-            Brian Ungjun Yeo
-          </Typography>
-
-          {/* 직함 */}
-          <Typography
-            variant="h4"
-            component="h2"
-            sx={{
-              color: 'secondary.main',
-              fontWeight: 500,
-              mb: 3,
-              fontSize: { xs: '1.1rem', md: '1.5rem' },
-              letterSpacing: 1
-            }}
-          >
-            Pixel-perfect &amp; Responsive Web Publishing
-          </Typography>
-
-          {/* 소개 */}
-          <Typography
-            variant="body1"
-            sx={{
-              color: 'text.secondary',
-              lineHeight: 1.8,
-              fontSize: { xs: '1rem', md: '1.1rem' },
-              maxWidth: 600,
-              mx: 'auto',
-              mb: 2
-            }}
-          >
-            모바일부터 데스크탑까지 완벽한 반응형 웹을 구현합니다.
-            크로스브라우저 호환성과 웹 접근성을 고려한 퍼블리싱으로
-            사용자 경험을 극대화합니다.
-          </Typography>
-
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'secondary.main',
-              mb: 5,
-              fontSize: { xs: '0.8rem', md: '0.9rem' },
-              letterSpacing: 1,
-              opacity: 0.85
-            }}
-          >
-            Responsive Web &nbsp;/&nbsp; Cross-browser &nbsp;/&nbsp; Accessibility
-          </Typography>
-
-          {/* CTA 버튼들 */}
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={2}
-            justifyContent="center"
-          >
-            <Button
-              component={Link}
-              to="/projects"
-              variant="contained"
-              color="secondary"
-              size="large"
-              sx={{
-                px: 4,
-                py: 1.5,
-                fontSize: '1rem',
-                fontWeight: 600
-              }}
-            >
-              View Projects
-            </Button>
-            <Button
-              variant="outlined"
-              color="secondary"
-              size="large"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              sx={{
-                px: 4,
-                py: 1.5,
-                fontSize: '1rem'
-              }}
-            >
-              Contact
-            </Button>
-          </Stack>
-        </Box>
-      </Container>
-
-      {/* 스크롤 인디케이터 */}
+      <FloatingLines />
+      {/* 글자가 놓이는 쪽을 어둡게 눌러 대비를 확보 */}
       <Box
+        aria-hidden="true"
         sx={{
           position: 'absolute',
-          bottom: 40,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 1
+          inset: 0,
+          background: {
+            xs: 'linear-gradient(180deg, rgba(26,22,19,0.72), rgba(26,22,19,0.8) 70%, #1A1613)',
+            md: 'linear-gradient(180deg, transparent 70%, #1A1613), linear-gradient(90deg, rgba(26,22,19,0.94) 25%, rgba(26,22,19,0.7) 55%, rgba(26,22,19,0.1))'
+          }
         }}
-      >
-        <Box
-          sx={{
-            width: 30,
-            height: 50,
-            border: '2px solid',
-            borderColor: 'secondary.main',
-            borderRadius: 15,
-            position: 'relative',
-            opacity: 0.6,
-            '&::before': {
-              content: '""',
-              position: 'absolute',
-              top: 8,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: 6,
-              height: 6,
-              bgcolor: 'secondary.main',
-              borderRadius: '50%',
-              animation: 'scrollIndicator 2s infinite'
-            },
-            '@keyframes scrollIndicator': {
-              '0%': { opacity: 1, top: 8 },
-              '100%': { opacity: 0, top: 32 }
-            }
-          }}
-        />
-      </Box>
+      />
+
+      <Container maxWidth="lg" sx={{ position: 'relative', py: { xs: 8, md: 10 } }}>
+        <Typography sx={{ color: 'secondary.main', fontWeight: 600, fontSize: { xs: '1rem', md: '1.15rem' }, mb: 2 }}>
+          Web Publisher
+        </Typography>
+        <Typography
+          id="hero-title"
+          component="h1"
+          sx={{ fontWeight: 700, fontSize: 'clamp(2.75rem, 8vw, 6rem)', lineHeight: 1.02, letterSpacing: '-0.04em', mb: { xs: 3, md: 4 } }}
+        >
+          Brian
+          <br />
+          Ungjun Yeo
+        </Typography>
+        <Typography sx={{ color: '#D6CFC7', fontSize: { xs: '1.05rem', md: '1.25rem' }, lineHeight: 1.75, maxWidth: 560, mb: { xs: 4, md: 5 } }}>
+          미술을 전공한 웹 퍼블리셔입니다. 기업 웹사이트부터 개인 프로젝트까지 직접 기획하고, 디자인하고, 만들어 운영합니다.
+        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+          <Button component={Link} to="/projects" variant="contained" color="secondary" size="large">
+            프로젝트 보기
+          </Button>
+          <Button component={Link} to="/#contact" variant="outlined" color="secondary" size="large">
+            연락하기
+          </Button>
+        </Box>
+      </Container>
     </Box>
   );
 }

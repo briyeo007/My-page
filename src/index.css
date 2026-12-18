@@ -1,89 +1,86 @@
 @import 'tailwindcss';
 
-@theme {
-  /* 삼국지 테마 컬러 시스템 */
-  --color-background: #1C1410;
-  --color-foreground: #F5F5DC;
-
-  --color-card: #2A2420;
-  --color-card-foreground: #F5F5DC;
-
-  --color-popover: #2A2420;
-  --color-popover-foreground: #F5F5DC;
-
-  --color-primary: #B22222;
-  --color-primary-foreground: #F5F5DC;
-
-  --color-secondary: #D4A537;
-  --color-secondary-foreground: #1C1410;
-
-  --color-muted: #3A3430;
-  --color-muted-foreground: #8B8878;
-
-  --color-accent: #48D1CC;
-  --color-accent-foreground: #1C1410;
-
-  --color-destructive: #B22222;
-  --color-destructive-foreground: #F5F5DC;
-
-  --color-border: #3A3430;
-  --color-input: #3A3430;
-  --color-ring: #D4A537;
-
-  /* 추가 커스텀 컬러 */
-  --color-gold: #D4A537;
-  --color-gold-light: #F0C850;
-  --color-gold-dark: #8B6914;
-  --color-turquoise: #48D1CC;
-
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+/*
+ * Pretendard 서브셋 (SIL OFL 1.1 — assets/fonts/LICENSE.txt)
+ * - site: 현재 사이트에 쓰인 글자만 담은 작은 파일
+ * - rest: 나머지 상용 한글. 새 문구에 site에 없는 글자가 쓰일 때만 내려받는다.
+ */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/pretendard-rest.woff2') format('woff2');
+  unicode-range: U+AC00-D7A3;
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/pretendard-site.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A9, U+B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2192, U+AC00-AC01, U+AC04, U+AC10, U+AC15-AC16, U+AC1C, U+AC24, U+AC31, U+AC70, U+AC74, U+AC80, U+AC83, U+AC8C, U+ACA8, U+ACAC, U+ACB0, U+ACBD, U+ACC4, U+ACE0, U+ACE7-ACE8, U+ACF5, U+ACFC, U+AD00, U+AD50, U+AD6C, U+AD8C, U+ADF8-ADF9, U+AE00, U+AE30, U+AE38, U+AE41, U+AE4C, U+AED8, U+AFB8, U+B00C, U+B098, U+B0AD, U+B0B4, U+B108, U+B10C, U+B155, U+B178, U+B193, U+B204, U+B20C, U+B274, U+B294, U+B2C8-B2C9, U+B2E4, U+B2E8, U+B2EB-B2EC, U+B2F5, U+B300, U+B354, U+B370, U+B374, U+B3C4-B3C5, U+B3D9, U+B418, U+B41C, U+B450, U+B461, U+B4DC, U+B4E0, U+B4E4, U+B4EC, U+B4F1, U+B514, U+B529, U+B54C, U+B6F0, U+B77C-B77D, U+B78C, U+B798, U+B79C, U+B7AB, U+B7EC, U+B80C, U+B825, U+B85C-B85D, U+B864, U+B974, U+B978, U+B97C, U+B984, U+B9AC-B9AD, U+B9BC, U+B9C1, U+B9C8-B9C9, U+B9CC, U+B9DE, U+BA54, U+BA70, U+BA74, U+BA85, U+BAA8-BAA9, U+BAB0, U+BABB, U+BB34, U+BB38, U+BB3C, U+BBC0, U+BBF8-BBF9, U+BC0F, U+BC14-BC16, U+BC18, U+BC1C-BC1D, U+BC29, U+BC30-BC31, U+BC84, U+BC88, U+BCA4, U+BCC0, U+BCC4, U+BCF4, U+BCF8, U+BD07, U+BD09, U+BD80, U+BD84, U+BE0C, U+BE14, U+BE44, U+BE48, U+BE4C, U+C0AC, U+C0B0, U+C0C1, U+C0C8-C0C9, U+C0DD, U+C11C, U+C120, U+C124, U+C131, U+C138-C139, U+C140, U+C154, U+C158, U+C15C, U+C18C-C18D, U+C1FC, U+C218, U+C21C, U+C220, U+C228, U+C2A4, U+C2AC, U+C2B5, U+C2DC-C2DD, U+C2E0, U+C2E4, U+C2EC, U+C2F1, U+C313, U+C4F4, U+C4F8, U+C544, U+C548, U+C54A, U+C558, U+C560, U+C571, U+C57D, U+C591, U+C5B4, U+C5B8, U+C5BC, U+C5C5-C5C6, U+C5C8, U+C5D0, U+C5EC-C5ED, U+C5F0, U+C5F4, U+C600-C601, U+C624, U+C628, U+C640, U+C654, U+C67C, U+C694, U+C6A9, U+C6B0, U+C6B4, U+C6C5, U+C6CC, U+C6D0, U+C6F9, U+C704, U+C720-C721, U+C73C, U+C740, U+C744, U+C74C, U+C751, U+C758, U+C774-C775, U+C778, U+C77C, U+C784-C785, U+C788-C789, U+C790-C791, U+C798, U+C7A5, U+C7AC, U+C800-C801, U+C804, U+C811, U+C815, U+C81C-C81D, U+C870, U+C874, U+C8FC, U+C900, U+C911, U+C988, U+C990, U+C9C0-C9C1, U+C9C4, U+C9D1, U+C9F8, U+CABD, U+CC28, U+CC38, U+CC3D-CC3E, U+CC44, U+CC98, U+CCAB, U+CCAD, U+CCB4, U+CD08, U+CD5C, U+CD94, U+CD9C, U+CDB0, U+CDC4, U+CDE8, U+CE20, U+CE58, U+CE5C, U+CE74, U+CE90, U+CEE4, U+CEEC, U+CEF4, U+CF54, U+CF58, U+D06C, U+D074, U+D0A4, U+D0B4, U+D0C0, U+D0D5, U+D0DC-D0DD, U+D0ED, U+D130, U+D134, U+D14C, U+D150, U+D1A0, U+D1B5, U+D2B8, U+D2BC, U+D2F0, U+D300, U+D32C, U+D37C, U+D398, U+D3B8, U+D3EC, U+D3F4, U+D3FC, U+D45C, U+D488, U+D504, U+D50C, U+D544, U+D551, U+D558-D559, U+D55C, U+D560, U+D568-D569, U+D56D, U+D574, U+D588-D589, U+D604, U+D611, U+D615, U+D638, U+D63C, U+D648, U+D64D, U+D654-D655, U+D658, U+D68C-D68D, U+D6A8, U+D6C4, U+D734, U+D750, U+D788, U+D78C;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  border-color: var(--color-border);
-}
-
-html, body {
-  width: 100%;
-  min-height: 100vh;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+main:focus {
+  outline: none;
 }
 
-/* 스크롤바 스타일 */
-::-webkit-scrollbar {
-  width: 8px;
+:focus-visible {
+  outline: 2px solid #e4b84a;
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-background);
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #d4a537;
+  color: #1a1613;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 4px;
+/* 스크롤에 맞춰 살짝 올라오는 효과 (지원 브라우저에서만, JS 없음) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes reveal {
+      from {
+        transform: translateY(28px);
+      }
+    }
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-secondary);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
